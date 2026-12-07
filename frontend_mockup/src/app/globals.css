@@ -1,0 +1,82 @@
+/* Global stylesheet for ORANGE: defines SPEC.md palette tokens, accessible 4.5:1 text tokens, Inter font, and keyboard focus defaults. */
+@import "tailwindcss";
+
+:root {
+  --color-cream: #FFF9F3;
+  --color-peach: #FCE4D8;
+  --color-orange: #F4A261;
+  --color-deep-orange: #E7833D;
+  --color-accent-fill: #B85614;
+  --color-accent-text: #B55312;
+  --color-green: #78A66A;
+  --color-dark-green: #42664A;
+  --color-ink: #344238;
+  --color-muted: #5D665D;
+  --color-line: #EFE6DC;
+  --color-danger: #B42318;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-peach: var(--color-peach);
+  --color-orange: var(--color-orange);
+  --color-deep-orange: var(--color-deep-orange);
+  --color-accent-fill: var(--color-accent-fill);
+  --color-accent-text: var(--color-accent-text);
+  --color-green: var(--color-green);
+  --color-dark-green: var(--color-dark-green);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-danger: var(--color-danger);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Consistent visible keyboard focus ring across interactive controls */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-fill);
+  outline-offset: 2px;
+}
+
+/* GPU-composited skeleton shimmer replacing multi-paint pulse */
+@keyframes orange-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 249, 243, 0.55) 50%,
+    transparent 100%
+  );
+  animation: orange-shimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}

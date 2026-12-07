@@ -1,0 +1,1406 @@
+<!-- Standalone desktop HTML mockup combining the uploaded FOR LAPTOPS wireframe layout with the ORANGE glass UI design style. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORANGE — Desktop Glass UI Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --peach: #FCE4D8;
+      --orange: #F4A261;
+      --orange-deep: #E8873E;
+      --accent-fill: #B85614;
+      --leaf: #78A66A;
+      --dark-green: #42664A;
+      --cream: #FFF9F3;
+      --forest: #344238;
+      --bg1: #fff7f0;
+      --bg2: #f7e9df;
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-hover: rgba(255, 255, 255, 0.88);
+      --line: rgba(255, 255, 255, 0.82);
+      --border-soft: rgba(52, 66, 56, 0.08);
+      --text: #344238;
+      --sub: #5D665D;
+      --shadow: 0 18px 50px rgba(104, 76, 53, 0.11);
+      --shadow-sm: 0 6px 20px rgba(104, 76, 53, 0.07);
+      --input: rgba(255, 255, 255, 0.66);
+      --chip: rgba(244, 162, 97, 0.14);
+      --highlight: linear-gradient(110deg, rgba(244, 162, 97, 0.28), rgba(252, 228, 216, 0.5));
+      --content-hatch: repeating-linear-gradient(-45deg, rgba(244, 162, 97, 0.12), rgba(244, 162, 97, 0.12) 8px, rgba(120, 166, 106, 0.12) 8px, rgba(120, 166, 106, 0.12) 16px);
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --bg1: #18231e;
+      --bg2: #27352d;
+      --glass: rgba(255, 255, 255, 0.075);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --glass-hover: rgba(255, 255, 255, 0.18);
+      --line: rgba(255, 255, 255, 0.13);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --text: #F7F3EB;
+      --sub: #B4C0B4;
+      --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.22);
+      --input: rgba(255, 255, 255, 0.08);
+      --chip: rgba(244, 162, 97, 0.16);
+      --forest: #DDE8D9;
+      --highlight: linear-gradient(110deg, rgba(244, 162, 97, 0.26), rgba(120, 166, 106, 0.18));
+      --content-hatch: repeating-linear-gradient(-45deg, rgba(244, 162, 97, 0.14), rgba(244, 162, 97, 0.14) 8px, rgba(120, 166, 106, 0.14) 8px, rgba(120, 166, 106, 0.14) 16px);
+    }
+    body.dark::before { opacity: 0.16; }
+    body.dark select option { background: #1d2a23; color: #F7F3EB; }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: var(--text);
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(ellipse at 7% 9%, rgba(244, 162, 97, 0.26), transparent 36%),
+        radial-gradient(ellipse at 90% 18%, rgba(120, 166, 106, 0.22), transparent 34%),
+        radial-gradient(ellipse at 75% 88%, rgba(252, 228, 216, 0.32), transparent 40%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      transition: background 250ms ease, color 200ms ease;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.35;
+    }
+
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Desktop App Frame */
+    .desktop-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 18px 22px 28px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      min-height: 100vh;
+    }
+
+    /* Top-left Brand Cell (aligns above Sidebar, matching sketch) */
+    .brand-cell {
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--orange-deep);
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+    .brandmark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #F7B47F, #E8873E);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 7px 18px rgba(232, 135, 62, 0.3);
+    }
+
+    /* Top Header Bar (Search + Category Chips + Bell + Avatar, matching sketch) */
+    .topbar {
+      border-radius: 22px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .search-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--sub);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--input);
+      padding: 0 16px 0 40px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 150ms, background-color 150ms;
+    }
+    .search-input:focus { border-color: var(--orange-deep); background: var(--glass-strong); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .primary-btn {
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #F6B27D, #E8873E);
+      color: #fff;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(232, 135, 62, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 150ms, opacity 150ms;
+    }
+    .primary-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms;
+    }
+    .icon-btn:hover, .theme-btn:hover { background: var(--glass-hover); }
+    .theme-btn {
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 150ms;
+    }
+    .bell-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--orange-deep);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5C3A8, #78A66A);
+      border: 2px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #344238;
+      cursor: pointer;
+    }
+
+    .topbar-row-2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .cat-chip {
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      color: var(--sub);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 150ms;
+    }
+    .cat-chip:hover { background: var(--glass-hover); color: var(--text); }
+    .cat-chip.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #342920;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(244, 162, 97, 0.28);
+    }
+
+    /* Left Sidebar (HOME, CLUBS, RESEARCH, SETTINGS + LOG OUT | DARK) */
+    .sidebar {
+      border-radius: 24px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100vh - 116px);
+      position: sticky;
+      top: 94px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sub);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: left;
+      transition: background-color 150ms, color 150ms;
+    }
+    .side-btn:hover { background: var(--glass-strong); color: var(--text); }
+    .side-btn.active {
+      background: var(--highlight);
+      border-color: rgba(244, 162, 97, 0.35);
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .side-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .logout-link {
+      border: 0;
+      background: transparent;
+      color: var(--sub);
+      padding: 6px 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .logout-link:hover { color: var(--orange-deep); }
+    .dark-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sub);
+      border: 0;
+      background: transparent;
+      padding: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .switch-pill {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(52, 66, 56, 0.2);
+      border: 1px solid var(--line);
+      position: relative;
+      transition: background-color 180ms;
+    }
+    .switch-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 180ms;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    body.dark .switch-pill { background: var(--orange-deep); }
+    body.dark .switch-knob { transform: translateX(16px); }
+
+    /* Main Content Panels */
+    .main-area {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .view-panel { display: none; flex-direction: column; gap: 16px; }
+    .view-panel.active { display: flex; }
+
+    .section-box {
+      border-radius: 24px;
+      padding: 18px 20px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    /* TOP BAND: WHAT'S NEW (5 horizontal cards, matching sketch) */
+    .whats-new-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .new-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(252, 228, 216, 0.44));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 138px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 150ms, border-color 150ms;
+    }
+    body.dark .new-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(244, 162, 97, 0.12));
+    }
+    .new-card:hover { transform: translateY(-2px); border-color: rgba(244, 162, 97, 0.55); }
+    .new-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .official-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(232, 135, 62, 0.18);
+      color: var(--orange-deep);
+    }
+    .date-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--sub);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .new-card h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+    .new-card p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--sub);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* BOTTOM BAND: 2-Column Split (DAILY POSTS left + INTERVIEWS/PINNED/TRENDING right) */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* DAILY POSTS */
+    .daily-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .post-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .post-card.official-tone {
+      background: linear-gradient(135deg, rgba(252, 228, 216, 0.56), rgba(255, 255, 255, 0.68));
+      border-color: rgba(244, 162, 97, 0.45);
+    }
+    body.dark .post-card.official-tone {
+      background: linear-gradient(135deg, rgba(244, 162, 97, 0.18), rgba(255, 255, 255, 0.08));
+    }
+    .post-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .post-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F6C7AD, #A9C49A);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #344238;
+      flex-shrink: 0;
+    }
+    .post-author-name {
+      font-size: 13px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .post-meta-line {
+      font-size: 11px;
+      color: var(--sub);
+    }
+    .post-body-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .post-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--content-hatch);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+    .post-title {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+    .post-text {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+    }
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: var(--glass);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 150ms;
+    }
+    .pill-btn:hover { background: var(--glass-hover); color: var(--text); }
+    .pill-btn.active-action {
+      background: rgba(244, 162, 97, 0.22);
+      border-color: var(--orange);
+      color: var(--orange-deep);
+    }
+    .pill-btn.following {
+      background: rgba(120, 166, 106, 0.2);
+      border-color: rgba(120, 166, 106, 0.5);
+      color: var(--leaf);
+    }
+
+    /* RIGHT COLUMN: INTERVIEWS + PINNED / TRENDING */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .interview-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .interview-visual {
+      height: 138px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 22% 28%, rgba(244, 162, 97, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(120, 166, 106, 0.26), transparent 45%),
+        var(--content-hatch);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 12px;
+    }
+    .interview-visual .scene { font-size: 32px; letter-spacing: 6px; }
+    .interview-visual .caption { font-size: 11.5px; font-weight: 700; color: var(--text); }
+    .interview-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini-interview {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--glass);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .mini-interview strong { display: block; font-size: 12.5px; }
+    .mini-interview small { color: var(--sub); font-size: 11px; }
+
+    .spotlight-card {
+      border-radius: 18px;
+      border: 1px solid rgba(244, 162, 97, 0.42);
+      background: linear-gradient(145deg, rgba(252, 228, 216, 0.45), rgba(255, 255, 255, 0.68));
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    body.dark .spotlight-card {
+      background: linear-gradient(145deg, rgba(244, 162, 97, 0.16), rgba(255, 255, 255, 0.08));
+    }
+    .spotlight-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .tag-pin { color: var(--orange-deep); }
+    .tag-trend { color: var(--leaf); }
+    .content-box {
+      height: 112px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--content-hatch);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .hashtags { font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: 0.02em; }
+
+    /* Clubs, Research, Settings Views */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .club-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .club-card-warm {
+      background: linear-gradient(135deg, rgba(252, 228, 216, 0.75), rgba(244, 162, 97, 0.35));
+    }
+    body.dark .club-card-warm {
+      background: linear-gradient(135deg, rgba(244, 162, 97, 0.22), rgba(120, 166, 106, 0.18));
+    }
+    .club-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    body.dark .club-emoji {
+      background: rgba(24, 35, 30, 0.72);
+      border: 1px solid var(--line);
+    }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+
+    /* Legend & Modal & Toast */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: 11.5px;
+      color: var(--sub);
+    }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .swatch-highlight {
+      width: 16px; height: 16px; border-radius: 5px;
+      background: var(--highlight); border: 1px solid rgba(244, 162, 97, 0.5);
+    }
+    .swatch-content {
+      width: 16px; height: 16px; border-radius: 5px;
+      background: var(--content-hatch); border: 1px solid var(--line);
+    }
+
+    .modal-back {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 30, 24, 0.58);
+      backdrop-filter: blur(6px);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-back.show { display: flex; }
+    .modal {
+      width: min(500px, 100%);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .modal input, .modal textarea, .modal select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      background: var(--input);
+      border-radius: 12px;
+      margin: 6px 0 12px;
+      outline: none;
+    }
+    .modal label { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: 0.05em; }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--forest);
+      color: var(--bg1);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1140px) {
+      .whats-new-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bottom-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .desktop-shell { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .whats-new-grid, .clubs-grid, .research-grid, .settings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-shell">
+    <!-- Top-Left Brand Cell -->
+    <div class="brand-cell glass">
+      <button class="brand" onclick="switchView('home')">
+        <span class="brandmark">🍊</span>
+        <span>orange</span>
+      </button>
+    </div>
+
+    <!-- Top Header: Search + Category Filter Chips + Create / Bell / Avatar -->
+    <header class="topbar glass">
+      <div class="topbar-row-1">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" placeholder="Search posts, official notices, clubs, people..." />
+        </div>
+        <div class="topbar-actions">
+          <button class="primary-btn" onclick="openCreateModal()">＋ Create</button>
+          <button class="icon-btn" aria-label="Official notifications" onclick="showToast('2 unread official notices')">
+            🔔
+            <span class="bell-dot">2</span>
+          </button>
+          <button class="theme-btn" id="themeToggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">☾ Dark</button>
+          <button class="avatar-circle" title="DS — Profile & Account" onclick="switchView('settings')">DS</button>
+        </div>
+      </div>
+
+      <nav class="topbar-row-2" id="categoryRow" aria-label="Feed category filters">
+        <button class="cat-chip active" data-cat="all">For you</button>
+        <button class="cat-chip" data-cat="official">Official</button>
+        <button class="cat-chip" data-cat="research">Research</button>
+        <button class="cat-chip" data-cat="projects">Projects</button>
+        <button class="cat-chip" data-cat="creative">Creative</button>
+        <button class="cat-chip" data-cat="campus">Campus</button>
+        <button class="cat-chip" data-cat="fun">Fun</button>
+      </nav>
+    </header>
+
+    <!-- Left Sidebar: HOME, CLUBS, RESEARCH, SETTINGS + LOG OUT | DARK -->
+    <aside class="sidebar glass" aria-label="Primary sidebar">
+      <nav class="side-nav">
+        <button class="side-btn active" data-view="home" onclick="switchView('home')">
+          <span>⌂</span><span>Home</span>
+        </button>
+        <button class="side-btn" data-view="clubs" onclick="switchView('clubs')">
+          <span>♣</span><span>Clubs</span>
+        </button>
+        <button class="side-btn" data-view="research" onclick="switchView('research')">
+          <span>⌘</span><span>Research</span>
+        </button>
+        <button class="side-btn" data-view="settings" onclick="switchView('settings')">
+          <span>⚙</span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <button class="logout-link" onclick="showToast('Signed out (mockup)')">Log out</button>
+        <span style="opacity:0.35">|</span>
+        <button class="dark-toggle-wrap" onclick="toggleDarkMode()">
+          <span>Dark</span>
+          <span class="switch-pill"><span class="switch-knob"></span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Workspace -->
+    <main class="main-area">
+      <!-- HOME VIEW (exact match to FOR LAPTOPS wireframe) -->
+      <section class="view-panel active" id="view-home">
+        <!-- Band 1: WHAT'S NEW -->
+        <section class="section-box glass" aria-label="What's New">
+          <div class="section-heading">
+            <h2>What's New</h2>
+            <span class="section-sub">Official &amp; campus highlights</span>
+          </div>
+          <div class="whats-new-grid">
+            <article class="new-card" onclick="showToast('Opened: The New A.I Model')">
+              <div>
+                <div class="new-card-top">
+                  <span class="official-pill">Official</span>
+                  <span class="date-tag">Mar 21</span>
+                </div>
+                <h3 style="margin-top:8px">The New A.I Model</h3>
+              </div>
+              <p>Campus AI Lab introduces open-weights reasoning benchmarks for student projects.</p>
+            </article>
+
+            <article class="new-card" onclick="showToast('Opened: The Holi Celebration')">
+              <div>
+                <div class="new-card-top">
+                  <span class="official-pill">Campus</span>
+                  <span class="date-tag">Mar 28</span>
+                </div>
+                <h3 style="margin-top:8px">The Holi Celebration</h3>
+              </div>
+              <p>Organic colours, music, and snacks in the central courtyard starting 10:30 AM.</p>
+            </article>
+
+            <article class="new-card" onclick="showToast('Opened: Zenith student robot')">
+              <div>
+                <div class="new-card-top">
+                  <span class="official-pill">Projects</span>
+                  <span class="date-tag">Mar 27</span>
+                </div>
+                <h3 style="margin-top:8px">Zenith's first student to create a robot</h3>
+              </div>
+              <p>Meet the sophomore builder behind the autonomous atrium navigation prototype.</p>
+            </article>
+
+            <article class="new-card" onclick="showToast('Opened: A.I Hackathon')">
+              <div>
+                <div class="new-card-top">
+                  <span class="official-pill">Official</span>
+                  <span class="date-tag">Mar 30</span>
+                </div>
+                <h3 style="margin-top:8px">A.I Hackathon</h3>
+              </div>
+              <p>24-hour weekend sprint across NLP, Vision, and campus utility tools. Register teams.</p>
+            </article>
+
+            <article class="new-card" onclick="showToast('Opened: Holi Vacation')">
+              <div>
+                <div class="new-card-top">
+                  <span class="official-pill">Official</span>
+                  <span class="date-tag">Mar 30</span>
+                </div>
+                <h3 style="margin-top:8px">Holi Vacation</h3>
+              </div>
+              <p>April 2 to April 15 · Classes resume April 16; library open on reduced hours.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Band 2: DAILY POSTS (left) + INTERVIEWS & PINNED/TRENDING (right) -->
+        <div class="bottom-split">
+          <!-- Left Column: DAILY POSTS -->
+          <section class="section-box glass" aria-label="Daily Posts">
+            <div class="section-heading">
+              <h2>Daily Posts</h2>
+              <span class="section-sub" id="feedCountLabel">Showing all posts</span>
+            </div>
+
+            <div class="daily-list" id="dailyList">
+              <article class="post-card" data-cat="projects">
+                <div class="post-top">
+                  <div class="post-author">
+                    <div class="post-avatar">IK</div>
+                    <div>
+                      <div class="post-author-name">
+                        <span>Ishaan Katal</span>
+                        <span class="official-pill" style="background:rgba(120,166,106,0.16);color:var(--leaf)">Projects</span>
+                      </div>
+                      <div class="post-meta-line">~2h ago</div>
+                    </div>
+                  </div>
+                  <span class="date-tag">Mar 29</span>
+                </div>
+                <div class="post-body-row">
+                  <div class="post-thumb">⚡</div>
+                  <div>
+                    <h3 class="post-title">Built a live timetable conflict checker for electives</h3>
+                    <p class="post-text">Drop in your course codes and it flags lab overlaps instantly. Looking for feedback from anyone registering for next semester.</p>
+                  </div>
+                </div>
+                <div class="post-footer">
+                  <div class="post-actions">
+                    <button class="pill-btn" onclick="toggleFollow(this)">＋ Follow</button>
+                    <button class="pill-btn" onclick="toggleLike(this)">♡ <span>18</span></button>
+                    <button class="pill-btn" onclick="showToast('Comments preview (mockup)')">💬 <span>5</span></button>
+                  </div>
+                  <button class="pill-btn" onclick="showToast('Reported post (mockup)')">⚑ Report</button>
+                </div>
+              </article>
+
+              <article class="post-card official-tone" data-cat="research">
+                <div class="post-top">
+                  <div class="post-author">
+                    <div class="post-avatar">AV</div>
+                    <div>
+                      <div class="post-author-name">
+                        <span>Aaryan Vijay</span>
+                        <span class="official-pill">Research</span>
+                      </div>
+                      <div class="post-meta-line">~8h ago</div>
+                    </div>
+                  </div>
+                  <span class="date-tag">Mar 29</span>
+                </div>
+                <div class="post-body-row">
+                  <div class="post-thumb">🧠</div>
+                  <div>
+                    <h3 class="post-title">Small-model reasoning notes from this week's AI reading group</h3>
+                    <p class="post-text">Comparing chain-of-thought verification on local 3B models vs. tool-assisted math checks. Slide deck attached for Friday's discussion.</p>
+                  </div>
+                </div>
+                <div class="post-footer">
+                  <div class="post-actions">
+                    <button class="pill-btn" onclick="toggleFollow(this)">＋ Follow</button>
+                    <button class="pill-btn" onclick="toggleLike(this)">♡ <span>31</span></button>
+                    <button class="pill-btn" onclick="showToast('Comments preview (mockup)')">💬 <span>9</span></button>
+                  </div>
+                  <button class="pill-btn" onclick="showToast('Reported post (mockup)')">⚑ Report</button>
+                </div>
+              </article>
+
+              <article class="post-card" data-cat="creative">
+                <div class="post-top">
+                  <div class="post-author">
+                    <div class="post-avatar">RS</div>
+                    <div>
+                      <div class="post-author-name">
+                        <span>Riya Sharma</span>
+                        <span class="official-pill" style="background:rgba(120,166,106,0.16);color:var(--leaf)">Creative</span>
+                      </div>
+                      <div class="post-meta-line">~1d ago</div>
+                    </div>
+                  </div>
+                  <span class="date-tag">Mar 28</span>
+                </div>
+                <div class="post-body-row">
+                  <div class="post-thumb">📷</div>
+                  <div>
+                    <h3 class="post-title">Golden hour frames from the Photography Club walk</h3>
+                    <p class="post-text">Shot around the amphitheatre and library steps right before sunset. Thanks to everyone who joined!</p>
+                  </div>
+                </div>
+                <div class="post-footer">
+                  <div class="post-actions">
+                    <button class="pill-btn" onclick="toggleFollow(this)">＋ Follow</button>
+                    <button class="pill-btn" onclick="toggleLike(this)">♡ <span>42</span></button>
+                    <button class="pill-btn" onclick="showToast('Comments preview (mockup)')">💬 <span>7</span></button>
+                  </div>
+                  <button class="pill-btn" onclick="showToast('Reported post (mockup)')">⚑ Report</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Right Column: INTERVIEWS + PINNED / TRENDING -->
+          <section class="section-box glass" aria-label="Interviews and Pinned Trending">
+            <div class="section-heading">
+              <h2>Interviews</h2>
+              <span class="section-sub">Campus voices</span>
+            </div>
+
+            <div class="right-stack">
+              <!-- Featured Interview Card -->
+              <div class="interview-card">
+                <div class="post-top">
+                  <div class="post-author">
+                    <div class="post-avatar">AN</div>
+                    <div>
+                      <div class="post-author-name">Anshika</div>
+                      <div class="post-meta-line">~7h ago · Asking questions</div>
+                    </div>
+                  </div>
+                  <span class="official-pill">Interview</span>
+                </div>
+
+                <div class="interview-visual">
+                  <div class="scene">🎤 🧑‍🎓 💬 👩‍💻</div>
+                  <div class="caption">"How do you go from a class idea to a working campus prototype?"</div>
+                </div>
+
+                <div class="interview-pair">
+                  <div class="mini-interview">
+                    <strong>Kabir Mehta</strong>
+                    <small>~2h ago · Robotics lead</small>
+                  </div>
+                  <div class="mini-interview">
+                    <strong>Meera Nair</strong>
+                    <small>~5h ago · Design studio</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pinned & Trending Spotlight Card -->
+              <div class="spotlight-card">
+                <div class="spotlight-tags">
+                  <span class="tag-pin">📌 Pinned</span>
+                  <span class="tag-trend">↗ Trending</span>
+                </div>
+
+                <div class="content-box">
+                  <div class="hashtags">#A.I &nbsp; #CAMPUS &nbsp; #BUILDERS</div>
+                  <span style="font-size:11.5px;color:var(--sub)">Spring Demo Day &amp; Research Showcase submissions close Friday</span>
+                </div>
+
+                <div class="post-actions">
+                  <button class="pill-btn" onclick="toggleFollow(this)">＋ Follow</button>
+                  <button class="pill-btn" onclick="toggleLike(this)">♡ <span>64</span></button>
+                  <button class="pill-btn" onclick="showToast('Comments preview (mockup)')">💬 <span>14</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sketch Legend Footer -->
+        <div class="legend-bar glass">
+          <div class="legend-items">
+            <strong style="text-transform:uppercase;letter-spacing:0.06em;font-size:10.5px">Sketch Legend:</strong>
+            <span class="legend-chip"><span class="swatch-highlight"></span> Highlighted (active sidebar item)</span>
+            <span class="legend-chip"><span class="swatch-content"></span> Content / Media slot</span>
+          </div>
+          <span>Desktop ("FOR LAPTOPS") glass layout mockup</span>
+        </div>
+      </section>
+
+      <!-- CLUBS VIEW -->
+      <section class="view-panel" id="view-clubs">
+        <div class="section-box glass">
+          <div class="section-heading">
+            <h2>Clubs &amp; Communities</h2>
+            <button class="primary-btn" onclick="showToast('Admin Create Club modal')">＋ Create club</button>
+          </div>
+          <div class="clubs-grid">
+            <div class="club-card" style="background:linear-gradient(135deg,rgba(42,77,62,0.88),rgba(231,131,61,0.85));color:#fff">
+              <div class="club-emoji">🤖</div>
+              <div>
+                <h3 style="margin:0;font-size:17px">AI &amp; Robotics Club</h3>
+                <p style="margin:4px 0 0;font-size:12px;opacity:0.9">Hardware builds, model experiments &amp; weekly demos</p>
+              </div>
+            </div>
+            <div class="club-card club-card-warm">
+              <div class="club-emoji">📷</div>
+              <div>
+                <h3 style="margin:0;font-size:17px">Photography Club</h3>
+                <p style="margin:4px 0 0;font-size:12px;color:var(--sub)">Photo walks &amp; golden hour frames</p>
+              </div>
+            </div>
+            <div class="club-card" style="background:linear-gradient(135deg,rgba(66,102,74,0.9),rgba(28,42,34,0.92));color:#FFF9F3">
+              <div class="club-emoji">🎸</div>
+              <div>
+                <h3 style="margin:0;font-size:17px">Music &amp; Arts</h3>
+                <p style="margin:4px 0 0;font-size:12px;opacity:0.9">Acoustic jam sessions and open mic nights</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH VIEW -->
+      <section class="view-panel" id="view-research">
+        <div class="section-box glass">
+          <div class="section-heading">
+            <h2>AI Research Hub</h2>
+            <button class="primary-btn" onclick="showToast('Faculty/Admin Add Paper modal')">＋ Add paper</button>
+          </div>
+          <div class="research-grid">
+            <article class="post-card">
+              <div class="post-top">
+                <span class="official-pill">NLP · 2017</span>
+                <button class="pill-btn" onclick="showToast('Opened arxiv.org/abs/1706.03762')">↗ Original paper</button>
+              </div>
+              <h3 class="post-title">Attention Is All You Need</h3>
+              <p class="post-text">Vaswani et al. — Introduced the Transformer architecture using self-attention mechanisms without recurrence.</p>
+            </article>
+            <article class="post-card">
+              <div class="post-top">
+                <span class="official-pill">Computer Vision · 2020</span>
+                <button class="pill-btn" onclick="showToast('Opened arxiv.org/abs/2010.11929')">↗ Original paper</button>
+              </div>
+              <h3 class="post-title">An Image is Worth 16x16 Words (ViT)</h3>
+              <p class="post-text">Dosovitskiy et al. — Applied standard Transformer encoders to sequences of image patches.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS / PROFILE VIEW -->
+      <section class="view-panel" id="view-settings">
+        <div class="section-box glass">
+          <div class="section-heading">
+            <h2>Settings &amp; Profile</h2>
+            <span class="official-pill">Verified @zenithschool.ai</span>
+          </div>
+          <div class="settings-grid">
+            <div class="post-card">
+              <div class="post-author">
+                <div class="avatar-circle" style="width:52px;height:52px;font-size:18px">DS</div>
+                <div>
+                  <div class="post-author-name">Dev Sharma <span class="official-pill">Student</span></div>
+                  <div class="post-meta-line">dev.sharma@zenithschool.ai</div>
+                </div>
+              </div>
+              <p class="post-text">Exploring AI systems, campus robotics, and product design.</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="cat-chip active">#Coder</span>
+                <span class="cat-chip">#Researcher</span>
+                <span class="cat-chip">#Photographer</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <h3 class="post-title">Preferences &amp; Community</h3>
+              <p class="post-text">Appearance: toggle Dark / Light glass theme from the sidebar footer.</p>
+              <div class="post-actions">
+                <button class="pill-btn" onclick="toggleDarkMode()">☾ Toggle Dark Theme</button>
+                <button class="pill-btn" onclick="showToast('Community Rules opened')">📜 Community Rules</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Post Modal -->
+  <div class="modal-back" id="createModal">
+    <div class="modal glass">
+      <div class="section-heading" style="margin-bottom:8px">
+        <h2 style="font-size:16px;letter-spacing:0;text-transform:none">Create a post</h2>
+        <button class="pill-btn" onclick="closeCreateModal()">✕</button>
+      </div>
+      <label for="newTitle">Title</label>
+      <input id="newTitle" maxlength="90" placeholder="Short, clear headline..." />
+      <label for="newBody">Body</label>
+      <textarea id="newBody" rows="3" maxlength="700" placeholder="Share an update, project, or campus moment..."></textarea>
+      <label for="newCat">Category</label>
+      <select id="newCat">
+        <option value="projects">Projects</option>
+        <option value="research">Research</option>
+        <option value="creative">Creative</option>
+        <option value="campus">Campus</option>
+        <option value="fun">Fun</option>
+      </select>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+        <button class="pill-btn" onclick="closeCreateModal()">Cancel</button>
+        <button class="primary-btn" onclick="publishMockPost()">Publish post</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let toastTimer = null;
+
+    function switchView(view) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.side-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+    }
+
+    function syncThemeUI() {
+      const isDark = document.body.classList.contains('dark');
+      const topToggle = document.getElementById('themeToggle');
+      if (topToggle) topToggle.textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      syncThemeUI();
+      try {
+        localStorage.setItem('orange_mockup_dark', document.body.classList.contains('dark') ? '1' : '0');
+      } catch {}
+      showToast(document.body.classList.contains('dark') ? 'Dark glass mode enabled' : 'Light glass mode enabled');
+    }
+
+    try {
+      if (localStorage.getItem('orange_mockup_dark') === '1') {
+        document.body.classList.add('dark');
+        syncThemeUI();
+      }
+    } catch {}
+
+    function toggleLike(btn) {
+      const liked = btn.classList.toggle('active-action');
+      const countEl = btn.querySelector('span');
+      const count = Number(countEl.textContent);
+      countEl.textContent = liked ? count + 1 : count - 1;
+    }
+
+    function toggleFollow(btn) {
+      const following = btn.classList.toggle('following');
+      btn.textContent = following ? '✓ Following' : '＋ Follow';
+    }
+
+    // Category filter chips
+    document.querySelectorAll('#categoryRow .cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#categoryRow .cat-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        let visible = 0;
+        document.querySelectorAll('#dailyList .post-card').forEach(card => {
+          const match = cat === 'all' || card.dataset.cat === cat;
+          card.style.display = match ? 'flex' : 'none';
+          if (match) visible++;
+        });
+        document.getElementById('feedCountLabel').textContent =
+          cat === 'all' ? 'Showing all posts' : `Showing ${visible} ${cat} post(s)`;
+        switchView('home');
+      });
+    });
+
+    // Live search filtering
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      switchView('home');
+      let visible = 0;
+      document.querySelectorAll('#dailyList .post-card').forEach(card => {
+        const match = !q || card.innerText.toLowerCase().includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('feedCountLabel').textContent = q
+        ? `${visible} search match(es)`
+        : 'Showing all posts';
+    });
+
+    function openCreateModal() {
+      document.getElementById('createModal').classList.add('show');
+    }
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.remove('show');
+    }
+
+    function publishMockPost() {
+      const title = document.getElementById('newTitle').value.trim();
+      const body = document.getElementById('newBody').value.trim();
+      const cat = document.getElementById('newCat').value;
+      if (!title || !body) {
+        showToast('Add a title and description first');
+        return;
+      }
+      const card = document.createElement('article');
+      card.className = 'post-card';
+      card.dataset.cat = cat;
+      card.innerHTML = `
+        <div class="post-top">
+          <div class="post-author">
+            <div class="post-avatar">DS</div>
+            <div>
+              <div class="post-author-name"><span>Dev Sharma</span><span class="official-pill">${cat}</span></div>
+              <div class="post-meta-line">just now</div>
+            </div>
+          </div>
+          <span class="date-tag">Dec 02</span>
+        </div>
+        <div class="post-body-row">
+          <div class="post-thumb">✨</div>
+          <div><h3 class="post-title"></h3><p class="post-text"></p></div>
+        </div>
+        <div class="post-footer">
+          <div class="post-actions">
+            <button class="pill-btn" onclick="toggleFollow(this)">＋ Follow</button>
+            <button class="pill-btn" onclick="toggleLike(this)">♡ <span>0</span></button>
+            <button class="pill-btn" onclick="showToast('Comments preview (mockup)')">💬 <span>0</span></button>
+          </div>
+          <button class="pill-btn" onclick="showToast('Reported post (mockup)')">⚑ Report</button>
+        </div>`;
+      card.querySelector('.post-title').textContent = title;
+      card.querySelector('.post-text').textContent = body;
+      document.getElementById('dailyList').prepend(card);
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newBody').value = '';
+      closeCreateModal();
+      switchView('home');
+      showToast('Post added to Daily Posts (mockup)');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

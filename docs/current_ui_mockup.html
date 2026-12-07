@@ -1,0 +1,1801 @@
+<!-- Standalone interactive HTML mockup of ORANGE's current UI (all screens, components, and cream palette as built before the glass redesign). -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORANGE — Current UI Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-cream: #FFF9F3;
+      --color-peach: #FCE4D8;
+      --color-orange: #F4A261;
+      --color-deep-orange: #E7833D;
+      --color-accent-fill: #B85614;
+      --color-accent-text: #B55312;
+      --color-green: #78A66A;
+      --color-dark-green: #42664A;
+      --color-ink: #344238;
+      --color-muted: #5D665D;
+      --color-line: #EFE6DC;
+      --color-danger: #B42318;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--color-cream);
+      color: var(--color-ink);
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Mockup preview bar (not part of the real app — only for inspecting all routes & roles) */
+    .mockup-bar {
+      background: #344238;
+      color: #FFF9F3;
+      padding: 8px 16px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mockup-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mockup-label {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: #FCE4D8;
+      margin-right: 4px;
+    }
+    .mockup-btn {
+      border: 1px solid rgba(255, 249, 243, 0.25);
+      background: rgba(255, 249, 243, 0.08);
+      color: #FFF9F3;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: background-color 150ms;
+    }
+    .mockup-btn:hover { background: rgba(255, 249, 243, 0.18); }
+    .mockup-btn.active {
+      background: var(--color-deep-orange);
+      border-color: var(--color-deep-orange);
+      color: #FFF9F3;
+      font-weight: 600;
+    }
+
+    /* App Shell */
+    .app-shell {
+      min-height: calc(100vh - 41px);
+      display: flex;
+      flex-direction: column;
+      background: var(--color-cream);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--color-line);
+      background: rgba(255, 249, 243, 0.95);
+    }
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+    .brand {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--color-accent-text);
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 6px;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-muted);
+      border: 0;
+      background: transparent;
+      transition: background-color 150ms, color 150ms;
+    }
+    .nav-link:hover { background: rgba(252, 228, 216, 0.3); color: var(--color-ink); }
+    .nav-link.active { background: rgba(252, 228, 216, 0.6); color: var(--color-ink); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; position: relative; }
+    .create-top-btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 6px;
+      border-radius: 12px;
+      background: var(--color-accent-fill);
+      color: var(--color-cream);
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 0;
+      transition: opacity 150ms;
+    }
+    .create-top-btn:hover { opacity: 0.9; }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      min-height: 44px;
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--color-ink);
+      transition: background-color 150ms;
+    }
+    .icon-btn:hover { background: rgba(252, 228, 216, 0.3); }
+    .notif-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      height: 16px;
+      min-width: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--color-accent-fill);
+      color: var(--color-cream);
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      border-radius: 12px;
+      padding: 4px 6px;
+      border: 0;
+      background: transparent;
+    }
+    .avatar-btn:hover { background: rgba(252, 228, 216, 0.3); }
+
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--color-peach);
+      border: 1px solid var(--color-line);
+      color: var(--color-ink);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+    .avatar-md { width: 40px; height: 40px; font-size: 14px; }
+    .avatar-lg { width: 56px; height: 56px; font-size: 18px; }
+
+    .account-menu {
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 192px;
+      border-radius: 16px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(52, 66, 56, 0.1);
+      display: none;
+      z-index: 40;
+    }
+    .account-menu.open { display: block; }
+    .account-menu-head { border-bottom: 1px solid var(--color-line); padding: 8px 12px; }
+    .account-menu-name { font-size: 14px; font-weight: 600; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .account-menu-role { font-size: 12px; color: var(--color-muted); margin: 0; text-transform: capitalize; }
+    .menu-item {
+      display: flex;
+      min-height: 44px;
+      width: 100%;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+    .menu-item:hover { background: rgba(252, 228, 216, 0.4); }
+    .menu-item.danger { color: var(--color-danger); }
+
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      padding: 24px 24px 40px;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .stack-6 > * + * { margin-top: 24px; }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-3 > * + * { margin-top: 12px; }
+    .stack-2 > * + * { margin-top: 8px; }
+
+    /* Typography & Page Headers */
+    .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; margin: 0; }
+    .page-sub { font-size: 14px; color: var(--color-muted); margin: 4px 0 0; }
+    .section-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+    .page-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+    /* Cards */
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(52, 66, 56, 0.04);
+      transition: border-color 150ms, background-color 150ms;
+    }
+    .card-official {
+      border-color: rgba(231, 131, 61, 0.4);
+      background: rgba(252, 228, 216, 0.45);
+    }
+    .card-fun {
+      border-color: var(--color-line);
+      background: rgba(255, 249, 243, 0.8);
+      box-shadow: none;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+    .badge-official { background: var(--color-accent-fill); color: var(--color-cream); }
+    .badge-club { background: var(--color-dark-green); color: var(--color-cream); }
+    .badge-faculty { background: var(--color-peach); color: var(--color-ink); border: 1px solid rgba(231, 131, 61, 0.4); }
+    .badge-admin { background: var(--color-ink); color: var(--color-cream); }
+    .badge-retracted { background: var(--color-line); color: var(--color-ink); border: 1px solid rgba(93, 102, 93, 0.3); }
+    .badge-role { background: rgba(252, 228, 216, 0.6); color: var(--color-ink); border: 1px solid var(--color-line); }
+    .badge-neutral { background: var(--color-cream); color: var(--color-muted); border: 1px solid var(--color-line); }
+    .badge-pinned { background: rgba(252, 228, 216, 0.7); color: var(--color-ink); gap: 4px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 150ms, opacity 150ms;
+    }
+    .btn-primary { background: var(--color-accent-fill); color: var(--color-cream); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary { background: var(--color-cream); color: var(--color-ink); border-color: var(--color-line); font-weight: 500; }
+    .btn-secondary:hover { background: rgba(252, 228, 216, 0.4); }
+    .btn-danger { background: var(--color-danger); color: var(--color-cream); }
+    .btn-danger:hover { opacity: 0.9; }
+
+    /* Filter Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      color: var(--color-ink);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 150ms;
+    }
+    .chip:hover { background: rgba(252, 228, 216, 0.4); }
+    .chip.active {
+      border-color: var(--color-accent-fill);
+      background: var(--color-accent-fill);
+      color: var(--color-cream);
+    }
+
+    /* Official Strip */
+    .official-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .official-mini { padding: 16px; cursor: pointer; }
+    .official-mini-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .official-mini-date { font-size: 11px; color: var(--color-muted); }
+    .official-mini-title { font-size: 14px; font-weight: 600; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Post Card */
+    .post-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .post-author-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .post-author-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .post-time { font-size: 12px; color: var(--color-muted); margin: 0; }
+    .post-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; position: relative; }
+    .post-title { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0; }
+    .post-title.retracted { text-decoration: line-through; color: var(--color-muted); }
+    .post-body { font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-line; }
+    .retracted-box {
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: rgba(255, 249, 243, 0.7);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--color-muted);
+      margin: 0;
+    }
+    .post-image-box {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: linear-gradient(135deg, #FCE4D8 0%, #F4A261 48%, #78A66A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink);
+      font-size: 13px;
+      font-weight: 600;
+      gap: 4px;
+    }
+    .post-link-btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .post-link-btn:hover { background: rgba(252, 228, 216, 0.4); }
+    .post-fun-footer {
+      display: flex;
+      justify-content: flex-end;
+      border-top: 1px solid rgba(239, 230, 220, 0.7);
+      padding-top: 8px;
+    }
+    .post-menu {
+      position: absolute;
+      right: 0;
+      top: 46px;
+      width: 160px;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(52, 66, 56, 0.1);
+      display: none;
+      z-index: 20;
+    }
+    .post-menu.open { display: block; }
+
+    /* Clubs 1:1 Grid */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .club-square {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--color-line);
+      background: rgba(252, 228, 216, 0.45);
+      display: block;
+      text-align: left;
+      padding: 0;
+      transition: border-color 150ms, background-color 150ms;
+    }
+    .club-square:hover { border-color: rgba(231, 131, 61, 0.5); background: rgba(252, 228, 216, 0.65); }
+    .club-square.has-photo { background: #2d3e33; }
+    .club-photo-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .club-scrim-dark {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+    }
+    .club-square-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .club-emoji-pill {
+      display: flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .club-square-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.3; }
+    .club-square-tag { font-size: 12px; opacity: 0.9; margin: 4px 0 0; line-height: 1.4; }
+    .club-square-cta { display: inline-block; padding-top: 4px; font-size: 12px; font-weight: 600; opacity: 0.9; }
+
+    /* Forms */
+    .field-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .input, .select, .textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 10px 14px;
+      font-size: 15px;
+      color: var(--color-ink);
+    }
+    .input, .select { min-height: 44px; }
+    .textarea { resize: vertical; }
+    .helper { font-size: 12px; color: var(--color-muted); margin: 4px 0 0; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .dest-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .dest-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+    }
+    .dest-btn.active {
+      border-color: var(--color-accent-fill);
+      background: rgba(252, 228, 216, 0.7);
+      font-weight: 600;
+    }
+    .upload-box {
+      border: 1px dashed var(--color-line);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-muted);
+      background: rgba(252, 228, 216, 0.18);
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--color-line);
+      padding-bottom: 12px;
+    }
+    .admin-tab {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      color: var(--color-ink);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .admin-tab.active {
+      border-color: var(--color-accent-fill);
+      background: var(--color-accent-fill);
+      color: var(--color-cream);
+    }
+    .admin-subpanel { display: none; }
+    .admin-subpanel.active { display: block; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--color-line);
+      display: inline-block;
+    }
+    .swatch.selected { outline: 2px solid var(--color-accent-fill); outline-offset: 2px; }
+
+    /* Auth / Rules Centered Screens */
+    .auth-wrap {
+      max-width: 448px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .rules-wrap {
+      max-width: 672px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .notice-banner {
+      border-radius: 12px;
+      border: 1px solid rgba(231, 131, 61, 0.4);
+      background: rgba(252, 228, 216, 0.6);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+    .rule-item {
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: rgba(252, 228, 216, 0.2);
+      padding: 16px;
+      list-style: none;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      border-top: 1px solid var(--color-line);
+      background: rgba(255, 249, 243, 0.95);
+    }
+    .mobile-nav-inner {
+      max-width: 448px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .mobile-nav-item {
+      display: flex;
+      min-height: 44px;
+      min-width: 44px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-muted);
+      border: 0;
+      background: transparent;
+      gap: 2px;
+    }
+    .mobile-nav-item.active { color: var(--color-accent-text); font-weight: 600; }
+    .mobile-create-pill {
+      display: inline-flex;
+      height: 48px;
+      min-width: 56px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: var(--color-accent-fill);
+      color: var(--color-cream);
+      border: 0;
+      padding: 0 16px;
+    }
+
+    /* Dialog Modal & Toast */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(52, 66, 56, 0.45);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(440px, 100%);
+      border-radius: 16px;
+      border: 1px solid var(--color-line);
+      background: var(--color-cream);
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(52, 66, 56, 0.2);
+    }
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      z-index: 60;
+      display: none;
+      border-radius: 12px;
+      border: 1px solid var(--color-line);
+      background: var(--color-ink);
+      color: var(--color-cream);
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(52, 66, 56, 0.2);
+    }
+    .toast.show { display: block; }
+
+    /* Responsive Breakpoints matching Tailwind md (768px) & sm (640px) */
+    .mobile-only { display: none; }
+    @media (max-width: 767px) {
+      .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex; }
+      .mobile-nav { display: block; }
+      .main-wrap { padding: 24px 16px 96px; }
+      .topbar-inner { padding: 0 16px; }
+      .official-strip-grid { grid-template-columns: 1fr; }
+      .clubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid-2, .form-grid-3, .dest-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mockup Switcher Bar (for previewing every current ORANGE screen & role) -->
+  <div class="mockup-bar" aria-label="Mockup screen switcher">
+    <div class="mockup-bar-group">
+      <span class="mockup-label">Current UI Mockup</span>
+      <button class="mockup-btn active" data-go="home">Home</button>
+      <button class="mockup-btn" data-go="clubs">Clubs</button>
+      <button class="mockup-btn" data-go="club-detail">Club Detail</button>
+      <button class="mockup-btn" data-go="research">Research</button>
+      <button class="mockup-btn" data-go="create">Create</button>
+      <button class="mockup-btn" data-go="notifications">Notifications</button>
+      <button class="mockup-btn" data-go="profile">Profile</button>
+      <button class="mockup-btn" data-go="admin">Admin</button>
+      <button class="mockup-btn" data-go="login">Login</button>
+      <button class="mockup-btn" data-go="onboarding">Onboarding</button>
+      <button class="mockup-btn" data-go="rules">Rules</button>
+    </div>
+    <div class="mockup-bar-group">
+      <span class="mockup-label">Role View:</span>
+      <button class="mockup-btn active" id="roleToggleBtn" onclick="toggleRoleView()">Admin (can see Admin &amp; Official)</button>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Signed-in Header (AppShell) -->
+    <header class="topbar" id="mainTopbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="brand" style="border:0;background:none;padding:0" onclick="navigate('home')">ORANGE</button>
+          <nav class="nav-links desktop-only" aria-label="Primary navigation">
+            <button class="nav-link active" data-nav="home" onclick="navigate('home')">Home</button>
+            <button class="nav-link" data-nav="clubs" onclick="navigate('clubs')">Clubs</button>
+            <button class="nav-link" data-nav="research" onclick="navigate('research')">Research</button>
+            <button class="nav-link admin-only" data-nav="admin" onclick="navigate('admin')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Admin</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <button class="create-top-btn desktop-only" onclick="navigate('create')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Create</span>
+          </button>
+
+          <button class="icon-btn mobile-only admin-only" aria-label="Admin dashboard" onclick="navigate('admin')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </button>
+
+          <button class="icon-btn" aria-label="Official notifications" onclick="navigate('notifications')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge" id="notifBadgeCount">2</span>
+          </button>
+
+          <div class="desktop-only" style="position:relative">
+            <button class="avatar-btn" aria-label="Account menu" onclick="toggleAccountMenu()">
+              <span class="avatar avatar-sm">AV</span>
+            </button>
+            <div class="account-menu" id="accountMenu">
+              <div class="account-menu-head">
+                <p class="account-menu-name">Aaryan Vijay</p>
+                <p class="account-menu-role" id="menuRoleLabel">admin</p>
+              </div>
+              <button class="menu-item" onclick="closeAccountMenu(); navigate('profile')">Profile</button>
+              <button class="menu-item" onclick="closeAccountMenu(); navigate('rules')">Rules</button>
+              <button class="menu-item danger" onclick="closeAccountMenu(); navigate('login'); showToast('Signed out (mockup)')">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Container -->
+    <main class="main-wrap">
+
+      <!-- 1. HOME FEED (/) -->
+      <section class="screen active stack-6" id="screen-home">
+        <div class="stack-3" aria-label="Latest official notices">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h2 class="section-eyebrow">Latest Official</h2>
+            <span class="badge badge-official">Verified</span>
+          </div>
+          <div class="official-strip-grid">
+            <div class="card card-official official-mini" onclick="navigate('notifications')">
+              <div class="official-mini-top">
+                <span class="badge badge-official">Official</span>
+                <span class="official-mini-date">2 Dec 2026, 4:00 pm</span>
+              </div>
+              <p class="official-mini-title">End-of-Semester Showcase &amp; Project Demo Day Schedule</p>
+            </div>
+            <div class="card card-official official-mini" onclick="navigate('notifications')">
+              <div class="official-mini-top">
+                <span class="badge badge-official">Official</span>
+                <span class="official-mini-date">1 Dec 2026, 11:30 am</span>
+              </div>
+              <p class="official-mini-title">Winter Break Library &amp; AI Lab Access Timings</p>
+            </div>
+            <div class="card card-official official-mini" onclick="navigate('notifications')">
+              <div class="official-mini-top">
+                <span class="badge badge-official">Official</span>
+                <span class="official-mini-date">29 Nov 2026, 9:15 am</span>
+              </div>
+              <p class="official-mini-title">Student Club Grant Applications Open for Spring Term</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="chips" id="homeCategoryChips" aria-label="Feed categories">
+          <button class="chip active" data-cat="all">For you</button>
+          <button class="chip" data-cat="official">Official</button>
+          <button class="chip" data-cat="research">Research</button>
+          <button class="chip" data-cat="project">Projects</button>
+          <button class="chip" data-cat="creative">Creative</button>
+          <button class="chip" data-cat="campus">Campus</button>
+          <button class="chip" data-cat="fun">Fun</button>
+        </nav>
+
+        <div class="stack-4" id="homeFeedList">
+          <!-- Official + Pinned Post -->
+          <article class="card card-official stack-3 post-item" data-cat="official">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">DR</span>
+                <div>
+                  <div class="post-author-name">
+                    <span>Dr. Rao</span>
+                    <span class="badge badge-faculty">Faculty</span>
+                  </div>
+                  <p class="post-time">4h ago · 2 Dec 2026, 4:00 pm</p>
+                </div>
+              </div>
+              <div class="post-badges">
+                <span class="badge badge-pinned">📌 Pinned</span>
+                <span class="badge badge-official">Official</span>
+                <span class="badge badge-neutral">Official</span>
+                <button class="icon-btn" aria-label="Post options" onclick="togglePostMenu(this)">⋯</button>
+                <div class="post-menu">
+                  <button class="menu-item" onclick="openReportModal('End-of-Semester Showcase & Project Demo Day Schedule')">⚑ Report</button>
+                </div>
+              </div>
+            </header>
+            <div class="stack-2">
+              <h2 class="post-title">End-of-Semester Showcase &amp; Project Demo Day Schedule</h2>
+              <p class="post-body">All student project teams presenting on Friday should upload a 1-slide summary by Thursday 6:00 PM. Booth setup begins at 1:30 PM in the Main Atrium.</p>
+              <div style="padding-top:4px">
+                <a href="#schedule" onclick="event.preventDefault(); showToast('External link opened in new tab')" class="post-link-btn">↗ Open link</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Club Post -->
+          <article class="card stack-3 post-item" data-cat="project">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AR</span>
+                <div>
+                  <div class="post-author-name">
+                    <button style="border:0;background:none;padding:0;font-weight:600" onclick="navigate('club-detail')">AI &amp; Robotics Club</button>
+                    <span class="badge badge-club">Club</span>
+                  </div>
+                  <p class="post-time">2h ago</p>
+                </div>
+              </div>
+              <div class="post-badges">
+                <span class="badge badge-neutral">Projects</span>
+                <button class="icon-btn" aria-label="Post options" onclick="togglePostMenu(this)">⋯</button>
+                <div class="post-menu">
+                  <button class="menu-item" onclick="openReportModal('Build Night: Autonomous Line-Follower Bot')">⚑ Report</button>
+                </div>
+              </div>
+            </header>
+            <div class="stack-2">
+              <h2 class="post-title">Build Night: Autonomous Line-Follower Bot</h2>
+              <p class="post-body">Our sophomore hardware squad finished calibrating the PID loop on the new chassis! Drop by Lab 204 tomorrow evening if you want to test sensors or help with CAD mounts.</p>
+              <div class="post-image-box">
+                <span style="font-size:28px">🤖</span>
+                <span>16:10 compressed post image preview</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Own Student Post (with Delete option + Read more) -->
+          <article class="card stack-3 post-item" data-cat="research" id="ownSamplePost">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AV</span>
+                <div>
+                  <div class="post-author-name">
+                    <span>Aaryan Vijay</span>
+                    <span class="badge badge-admin">Admin</span>
+                  </div>
+                  <p class="post-time">5h ago</p>
+                </div>
+              </div>
+              <div class="post-badges">
+                <span class="badge badge-neutral">Research</span>
+                <button class="icon-btn" aria-label="Post options" onclick="togglePostMenu(this)">⋯</button>
+                <div class="post-menu">
+                  <button class="menu-item danger" onclick="openDeleteModal('ownSamplePost')">🗑 Delete post</button>
+                </div>
+              </div>
+            </header>
+            <div class="stack-2">
+              <h2 class="post-title">Notes from reading small-model reasoning papers this week</h2>
+              <p class="post-body" id="longBodySample">We tested step-by-step verification prompts on 3B parameter open-weights models running locally on campus laptops. Even without external tools, structured self-checking cut arithmetic slips significantly when problems stayed under 5 steps, though multi-hop retrieval still benefited from explicit citations...</p>
+              <button style="border:0;background:none;padding:0;text-align:left;font-size:12px;font-weight:600;color:var(--color-accent-text)" onclick="toggleReadMore(this)">Read more</button>
+            </div>
+          </article>
+
+          <!-- Fun Post (lighter card + footer Report button) -->
+          <article class="card card-fun stack-3 post-item" data-cat="fun">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">RM</span>
+                <div>
+                  <div class="post-author-name"><span>Rohan Mehta</span></div>
+                  <p class="post-time">1d ago</p>
+                </div>
+              </div>
+              <div class="post-badges">
+                <span class="badge badge-neutral">Fun</span>
+                <button class="icon-btn" aria-label="Post options" onclick="togglePostMenu(this)">⋯</button>
+                <div class="post-menu">
+                  <button class="menu-item" onclick="openReportModal('Canteen chai queue at 4:05 PM is a distributed systems problem')">⚑ Report</button>
+                </div>
+              </div>
+            </header>
+            <div class="stack-2">
+              <h2 class="post-title">Canteen chai queue at 4:05 PM is a distributed systems problem</h2>
+              <p class="post-body">Everyone arrives on the exact same clock tick right after the bell. Proposal: exponential backoff before walking down the stairs.</p>
+            </div>
+            <div class="post-fun-footer">
+              <button class="menu-item" style="width:auto;min-height:44px;font-size:12px;color:var(--color-muted)" onclick="openReportModal('Canteen chai queue at 4:05 PM is a distributed systems problem')">⚑ Report</button>
+            </div>
+          </article>
+
+          <!-- Retracted Official Post -->
+          <article class="card card-official stack-3 post-item" data-cat="official">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AD</span>
+                <div>
+                  <div class="post-author-name">
+                    <span>Dean's Office</span>
+                    <span class="badge badge-admin">Admin</span>
+                  </div>
+                  <p class="post-time">2d ago · 30 Nov 2026, 2:10 pm</p>
+                </div>
+              </div>
+              <div class="post-badges">
+                <span class="badge badge-retracted">Retracted</span>
+                <span class="badge badge-neutral">Official</span>
+              </div>
+            </header>
+            <div class="stack-2">
+              <h2 class="post-title retracted">Rescheduled Thursday Seminar Room Change (Old Notice)</h2>
+              <p class="retracted-box">This notice was withdrawn by the ORANGE team</p>
+            </div>
+          </article>
+        </div>
+
+        <div style="display:flex;justify-content:center;padding-top:8px">
+          <button class="btn btn-secondary" onclick="showToast('Loaded next page (mockup)')">Load more</button>
+        </div>
+      </section>
+
+      <!-- 2. CLUBS DIRECTORY (/clubs) -->
+      <section class="screen stack-6" id="screen-clubs">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Clubs</h1>
+            <p class="page-sub">Explore campus clubs, updates, and club-only posts.</p>
+          </div>
+          <button class="btn btn-primary admin-only" onclick="navigate('admin'); switchAdminTab('clubs')">+ Create club</button>
+        </header>
+
+        <ul class="clubs-grid">
+          <li>
+            <button class="club-square has-photo" onclick="navigate('club-detail')">
+              <div class="club-photo-bg" style="background-image:linear-gradient(135deg,#2a4d3e,#e7833d)"></div>
+              <div class="club-scrim-dark"></div>
+              <div class="club-square-inner" style="color:#FFFFFF">
+                <span class="club-emoji-pill">🤖</span>
+                <div>
+                  <h2 class="club-square-title">AI &amp; Robotics Club</h2>
+                  <p class="club-square-tag">Hardware builds, model experiments &amp; weekly demos</p>
+                  <span class="club-square-cta">View club →</span>
+                </div>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button class="club-square" onclick="navigate('club-detail')">
+              <div class="club-square-inner" style="color:#344238">
+                <span class="club-emoji-pill">📷</span>
+                <div>
+                  <h2 class="club-square-title">Photography Club</h2>
+                  <p class="club-square-tag">Photo walks, golden hour frames &amp; campus stories</p>
+                  <span class="club-square-cta">View club →</span>
+                </div>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button class="club-square has-photo" onclick="navigate('club-detail')">
+              <div class="club-photo-bg" style="background-image:linear-gradient(135deg,#42664A,#1c2a22)"></div>
+              <div class="club-scrim-dark"></div>
+              <div class="club-square-inner" style="color:#FFF9F3">
+                <span class="club-emoji-pill">🎸</span>
+                <div>
+                  <h2 class="club-square-title">Music &amp; Performing Arts</h2>
+                  <p class="club-square-tag">Acoustic jam sessions and open mic nights</p>
+                  <span class="club-square-cta">View club →</span>
+                </div>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button class="club-square" onclick="navigate('club-detail')">
+              <div class="club-square-inner" style="color:#344238">
+                <span class="club-emoji-pill">🌱</span>
+                <div>
+                  <h2 class="club-square-title">Builders Circle</h2>
+                  <p class="club-square-tag">Weekend prototypes, design critiques &amp; ship logs</p>
+                  <span class="club-square-cta">View club →</span>
+                </div>
+              </div>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. CLUB DETAIL (/clubs/[slug]) -->
+      <section class="screen stack-6" id="screen-club-detail">
+        <div class="card stack-4">
+          <div class="page-header">
+            <div style="display:flex;align-items:flex-start;gap:14px">
+              <span style="display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:16px;background:rgba(252,228,216,0.6);font-size:28px;flex-shrink:0">🤖</span>
+              <div class="stack-2" style="margin-top:0">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                  <h1 class="page-title">AI &amp; Robotics Club</h1>
+                  <span class="badge badge-club">Club</span>
+                </div>
+                <p class="page-sub" style="margin:0">Weekly build nights, hardware workshops, and student AI reading circles open to all branches.</p>
+                <p style="font-size:12px;color:var(--color-muted);margin:0">
+                  <strong style="color:var(--color-ink)">Run by:</strong> Ananya Singh, Kabir Mehta
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="navigate('create')">+ Post in this club</button>
+          </div>
+        </div>
+
+        <div class="stack-4">
+          <article class="card stack-3">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AR</span>
+                <div>
+                  <div class="post-author-name">
+                    <span>AI &amp; Robotics Club</span>
+                    <span class="badge badge-club">Club</span>
+                  </div>
+                  <p class="post-time">2h ago</p>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Projects</span>
+            </header>
+            <h2 class="post-title">Build Night: Autonomous Line-Follower Bot</h2>
+            <p class="post-body">Drop by Lab 204 tomorrow at 5:00 PM if you want to help tune PID constants or solder the new sensor array.</p>
+          </article>
+
+          <article class="card stack-3">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">KM</span>
+                <div>
+                  <div class="post-author-name"><span>Kabir Mehta</span></div>
+                  <p class="post-time">2d ago</p>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Campus</span>
+            </header>
+            <h2 class="post-title">Club-only note: Lab keycard pickup list</h2>
+            <p class="post-body">Club members signed up for the weekend robotics sprint can collect temporary lab passes from the Makerspace desk before 4 PM.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. AI RESEARCH HUB (/research) -->
+      <section class="screen stack-6" id="screen-research">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">AI Research Hub</h1>
+            <p class="page-sub">Curated papers recommended by faculty and administrators.</p>
+          </div>
+          <button class="btn btn-primary faculty-admin-only" onclick="navigate('admin'); switchAdminTab('research')">+ Add paper</button>
+        </header>
+
+        <nav class="chips" id="researchChips" aria-label="Research categories">
+          <button class="chip active" data-rcat="all">All</button>
+          <button class="chip" data-rcat="NLP">NLP</button>
+          <button class="chip" data-rcat="Computer Vision">Computer Vision</button>
+          <button class="chip" data-rcat="Generative AI">Generative AI</button>
+          <button class="chip" data-rcat="Reinforcement Learning">Reinforcement Learning</button>
+          <button class="chip" data-rcat="Other">Other</button>
+        </nav>
+
+        <div class="stack-3" id="researchList">
+          <article class="card stack-2 research-item" data-rcat="NLP">
+            <div class="page-header">
+              <div>
+                <div style="display:flex;gap:8px;margin-bottom:6px">
+                  <span class="badge badge-neutral">NLP</span>
+                  <span class="badge badge-role">2017</span>
+                </div>
+                <h3 style="margin:0;font-size:16px;font-weight:600">Attention Is All You Need</h3>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--color-muted)">Vaswani et al.</p>
+              </div>
+              <div style="display:flex;gap:8px">
+                <a href="#arxiv" onclick="event.preventDefault(); showToast('Opened arxiv.org/abs/1706.03762')" class="btn btn-secondary">↗ Read original paper</a>
+                <button class="btn btn-danger faculty-admin-only" onclick="showToast('Remove confirmation dialog (faculty/admin)')">Remove</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px">Introduced the Transformer architecture using self-attention mechanisms to model sequence relationships in parallel without recurrence.</p>
+          </article>
+
+          <article class="card stack-2 research-item" data-rcat="Computer Vision">
+            <div class="page-header">
+              <div>
+                <div style="display:flex;gap:8px;margin-bottom:6px">
+                  <span class="badge badge-neutral">Computer Vision</span>
+                  <span class="badge badge-role">2020</span>
+                </div>
+                <h3 style="margin:0;font-size:16px;font-weight:600">An Image is Worth 16x16 Words (ViT)</h3>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--color-muted)">Dosovitskiy et al.</p>
+              </div>
+              <div style="display:flex;gap:8px">
+                <a href="#arxiv" onclick="event.preventDefault(); showToast('Opened arxiv.org/abs/2010.11929')" class="btn btn-secondary">↗ Read original paper</a>
+                <button class="btn btn-danger faculty-admin-only" onclick="showToast('Remove confirmation dialog (faculty/admin)')">Remove</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px">Demonstrated that splitting images into fixed-size patches lets standard Transformer encoders excel on visual classification benchmarks.</p>
+          </article>
+
+          <article class="card stack-2 research-item" data-rcat="Generative AI">
+            <div class="page-header">
+              <div>
+                <div style="display:flex;gap:8px;margin-bottom:6px">
+                  <span class="badge badge-neutral">Generative AI</span>
+                  <span class="badge badge-role">2020</span>
+                </div>
+                <h3 style="margin:0;font-size:16px;font-weight:600">Denoising Diffusion Probabilistic Models</h3>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--color-muted)">Ho et al.</p>
+              </div>
+              <div style="display:flex;gap:8px">
+                <a href="#arxiv" onclick="event.preventDefault(); showToast('Opened arxiv.org/abs/2006.11239')" class="btn btn-secondary">↗ Read original paper</a>
+                <button class="btn btn-danger faculty-admin-only" onclick="showToast('Remove confirmation dialog (faculty/admin)')">Remove</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px">Showed how reversing a gradual Gaussian noise process produces crisp, high-diversity image samples.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. CREATE POST (/create) -->
+      <section class="screen stack-6" id="screen-create" style="max-width:672px;margin:0 auto">
+        <header>
+          <h1 class="page-title">Create a post</h1>
+          <p class="page-sub">Share an announcement, project, research note, or campus moment.</p>
+        </header>
+
+        <form class="card stack-4" onsubmit="handleMockCreatePost(event)">
+          <div>
+            <span class="field-label">Where should this post appear?</span>
+            <div class="dest-group" id="destButtons">
+              <button type="button" class="dest-btn active" data-dest="home" onclick="setCreateDest('home')">Home feed only</button>
+              <button type="button" class="dest-btn" data-dest="club" onclick="setCreateDest('club')">Club only</button>
+              <button type="button" class="dest-btn" data-dest="both" onclick="setCreateDest('both')">Home + Club</button>
+            </div>
+          </div>
+
+          <div id="createClubRow" style="display:none" class="stack-3">
+            <div>
+              <label class="field-label" for="mockClubSelect">Club</label>
+              <select id="mockClubSelect" class="select">
+                <option value="AI & Robotics Club">AI &amp; Robotics Club</option>
+                <option value="Photography Club">Photography Club</option>
+                <option value="Music & Performing Arts">Music &amp; Performing Arts</option>
+              </select>
+            </div>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px">
+              <input type="checkbox" id="mockAsClub" style="width:18px;height:18px;accent-color:var(--color-accent-fill)" />
+              <span>Post as the club (available to club admins)</span>
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="mockCat">Category</label>
+              <select id="mockCat" class="select">
+                <option value="official" class="faculty-admin-only">Official</option>
+                <option value="project" selected>Project</option>
+                <option value="research">Research</option>
+                <option value="creative">Creative</option>
+                <option value="campus">Campus</option>
+                <option value="fun">Fun</option>
+              </select>
+            </div>
+            <div class="faculty-admin-only" style="display:flex;align-items:flex-end;padding-bottom:8px">
+              <label style="display:flex;align-items:center;gap:10px;font-size:14px">
+                <input type="checkbox" id="mockPinned" style="width:18px;height:18px;accent-color:var(--color-accent-fill)" />
+                <span>Pin this post to top of feed</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between">
+              <label class="field-label" for="mockTitle">Title</label>
+              <span class="helper" id="titleCounter">0/90</span>
+            </div>
+            <input id="mockTitle" class="input" maxlength="90" required placeholder="Clear, short headline..." oninput="document.getElementById('titleCounter').textContent = this.value.length + '/90'" />
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between">
+              <label class="field-label" for="mockBody">Body</label>
+              <span class="helper" id="bodyCounter">0/700</span>
+            </div>
+            <textarea id="mockBody" class="textarea" rows="4" maxlength="700" placeholder="Add context, details, or takeaways..." oninput="document.getElementById('bodyCounter').textContent = this.value.length + '/700'"></textarea>
+          </div>
+
+          <div>
+            <label class="field-label" for="mockLink">Optional link</label>
+            <input id="mockLink" type="url" class="input" placeholder="https://github.com/... or YouTube / Drive link" />
+            <p class="helper">Public http(s) links only. URL shorteners and unsafe sites are blocked.</p>
+          </div>
+
+          <div>
+            <span class="field-label">Optional image</span>
+            <div class="upload-box">Upload PNG, JPEG, or WebP (compressed in browser to ≤ 1 MB, 1600 px)</div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button type="button" class="btn btn-secondary" onclick="navigate('home')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish post</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 6. NOTIFICATIONS (/notifications) -->
+      <section class="screen stack-6" id="screen-notifications">
+        <header>
+          <h1 class="page-title">Official Notifications</h1>
+          <p class="page-sub">Verified college announcements from faculty and administrators.</p>
+        </header>
+
+        <div class="stack-3">
+          <div style="display:flex;align-items:center;gap:8px">
+            <h2 class="section-eyebrow">New</h2>
+            <span class="badge badge-official">2 new</span>
+          </div>
+          <div class="stack-4">
+            <div class="stack-2">
+              <span class="badge badge-official">New</span>
+              <article class="card card-official stack-2">
+                <div class="post-head">
+                  <div class="post-author-row">
+                    <span class="avatar avatar-md">DR</span>
+                    <div>
+                      <div class="post-author-name"><span>Dr. Rao</span> <span class="badge badge-faculty">Faculty</span></div>
+                      <p class="post-time">4h ago · 2 Dec 2026, 4:00 pm</p>
+                    </div>
+                  </div>
+                  <span class="badge badge-official">Official</span>
+                </div>
+                <h2 class="post-title">End-of-Semester Showcase &amp; Project Demo Day Schedule</h2>
+                <p class="post-body">All student project teams presenting on Friday should upload a 1-slide summary by Thursday 6:00 PM.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-3">
+          <h2 class="section-eyebrow" style="color:var(--color-muted)">Earlier official notices</h2>
+          <article class="card card-official stack-2">
+            <div class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AD</span>
+                <div>
+                  <div class="post-author-name"><span>Dean's Office</span> <span class="badge badge-admin">Admin</span></div>
+                  <p class="post-time">1d ago · 1 Dec 2026, 11:30 am</p>
+                </div>
+              </div>
+              <span class="badge badge-official">Official</span>
+            </div>
+            <h2 class="post-title">Winter Break Library &amp; AI Lab Access Timings</h2>
+            <p class="post-body">Library reading rooms stay open 9:00 AM – 6:00 PM through December 20.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. PROFILE (/profile) -->
+      <section class="screen stack-6" id="screen-profile">
+        <div class="card stack-4">
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="avatar avatar-lg">AV</span>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                <h1 style="margin:0;font-size:20px;font-weight:700">Aaryan Vijay</h1>
+                <span class="badge badge-admin" id="profileRoleBadge">admin</span>
+              </div>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--color-muted)">aaryan@zenithschool.ai</p>
+            </div>
+          </div>
+          <p style="margin:0;font-size:14px">Building campus tools, exploring AI systems, and helping run ORANGE.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="badge badge-neutral">Coder</span>
+            <span class="badge badge-neutral">Researcher</span>
+            <span class="badge badge-neutral">Photographer</span>
+          </div>
+        </div>
+
+        <div class="stack-4">
+          <h2 style="margin:0;font-size:16px;font-weight:600">Your posts</h2>
+          <article class="card stack-3">
+            <header class="post-head">
+              <div class="post-author-row">
+                <span class="avatar avatar-md">AV</span>
+                <div>
+                  <div class="post-author-name"><span>Aaryan Vijay</span> <span class="badge badge-admin">Admin</span></div>
+                  <p class="post-time">5h ago</p>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Research</span>
+            </header>
+            <h2 class="post-title">Notes from reading small-model reasoning papers this week</h2>
+            <p class="post-body">We tested step-by-step verification prompts on 3B parameter open-weights models running locally on campus laptops.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. ADMIN DASHBOARD (/admin/*) -->
+      <section class="screen stack-6" id="screen-admin">
+        <header>
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-sub">Manage user roles, clubs, reported content, posts, and research papers.</p>
+        </header>
+
+        <nav class="admin-tabs" aria-label="Admin sections">
+          <button class="admin-tab active" data-atab="users" onclick="switchAdminTab('users')">Users</button>
+          <button class="admin-tab" data-atab="clubs" onclick="switchAdminTab('clubs')">Clubs</button>
+          <button class="admin-tab" data-atab="reports" onclick="switchAdminTab('reports')">Reports</button>
+          <button class="admin-tab" data-atab="posts" onclick="switchAdminTab('posts')">Posts</button>
+          <button class="admin-tab" data-atab="research" onclick="switchAdminTab('research')">Research</button>
+        </nav>
+
+        <!-- Admin: Users -->
+        <div class="admin-subpanel active stack-4" id="admin-tab-users">
+          <div style="max-width:448px">
+            <label class="field-label" for="adminUserSearch">Search users</label>
+            <input id="adminUserSearch" class="input" placeholder="Search by name or email..." />
+          </div>
+          <div class="stack-3">
+            <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <strong style="font-size:14px">Aaryan Vijay</strong>
+                  <span class="badge badge-admin">admin</span>
+                  <span class="badge badge-neutral">You</span>
+                </div>
+                <p class="helper">aaryan@zenithschool.ai · Joined 29 Nov 2026</p>
+              </div>
+              <div style="width:192px">
+                <select class="select" aria-label="Role for Aaryan Vijay"><option selected>Admin</option><option>Faculty</option><option>Club Admin</option><option>Student</option></select>
+              </div>
+            </div>
+            <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <strong style="font-size:14px">Ananya Singh</strong>
+                  <span class="badge badge-role">club admin</span>
+                </div>
+                <p class="helper">student1@zenithschool.ai · Joined 30 Nov 2026</p>
+              </div>
+              <div style="width:192px">
+                <select class="select" onchange="showToast('Role change confirmation dialog')"><option>Student</option><option selected>Club Admin</option><option>Faculty</option><option>Admin</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin: Clubs -->
+        <div class="admin-subpanel stack-4" id="admin-tab-clubs">
+          <div class="card stack-4">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Create a club</h2>
+            <div class="form-grid-2">
+              <div><label class="field-label">Club name</label><input class="input" placeholder="e.g. Robotics Club" /></div>
+              <div><label class="field-label">Slug</label><input class="input" placeholder="robotics-club" /></div>
+            </div>
+            <div class="form-grid-2">
+              <div><label class="field-label">Emoji</label><input class="input" value="🍊" /></div>
+              <div><label class="field-label">Tagline</label><input class="input" placeholder="Short 1-line summary on club card..." /></div>
+            </div>
+            <div>
+              <span class="field-label">Card text color preset (12 presets)</span>
+              <div class="swatch-row">
+                <span class="swatch selected" style="background:#FFFFFF"></span>
+                <span class="swatch" style="background:#FFF9F3"></span>
+                <span class="swatch" style="background:#FCE4D8"></span>
+                <span class="swatch" style="background:#F4A261"></span>
+                <span class="swatch" style="background:#344238"></span>
+                <span class="swatch" style="background:#42664A"></span>
+              </div>
+            </div>
+            <div><button class="btn btn-primary" onclick="showToast('Club created (mockup)')">+ Create club</button></div>
+          </div>
+          <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:rgba(252,228,216,0.6);font-size:22px">🤖</span>
+              <div>
+                <strong style="font-size:15px">AI &amp; Robotics Club</strong>
+                <p class="helper" style="font-family:monospace">/clubs/ai-robotics</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-secondary" onclick="showToast('Edit club dialog')">Edit</button>
+              <button class="btn btn-secondary" onclick="showToast('Manage club admins dialog')">Manage admins</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin: Reports -->
+        <div class="admin-subpanel stack-4" id="admin-tab-reports">
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary">Open (1)</button>
+            <button class="btn btn-secondary">Resolved (0)</button>
+          </div>
+          <div class="card stack-3">
+            <div class="page-header">
+              <div class="stack-2">
+                <div style="display:flex;gap:8px">
+                  <span class="badge badge-official">1 report</span>
+                  <span class="badge badge-neutral">fun</span>
+                  <span class="badge badge-role">Status: live</span>
+                </div>
+                <h2 class="post-title">Sample reported post title</h2>
+                <p class="helper">Reported for off-topic spam check.</p>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-secondary" onclick="showToast('Reports dismissed')">Dismiss</button>
+                <button class="btn btn-secondary" onclick="showToast('Post hidden')">Hide</button>
+                <button class="btn btn-danger" onclick="showToast('Post removed')">Remove</button>
+              </div>
+            </div>
+            <p style="margin:0;border-top:1px solid var(--color-line);padding-top:10px;font-size:12px">
+              <strong>Riya Sharma:</strong> <span style="color:var(--color-muted)">Spam — Repeated promotional post</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Admin: Posts -->
+        <div class="admin-subpanel stack-4" id="admin-tab-posts">
+          <div class="form-grid-2" style="max-width:560px">
+            <div><label class="field-label">Status</label><select class="select"><option>All statuses</option><option>Live</option><option>Hidden</option><option>Removed</option><option>Retracted</option></select></div>
+            <div><label class="field-label">Category</label><select class="select"><option>All categories</option><option>Official</option><option>Research</option><option>Project</option><option>Fun</option></select></div>
+          </div>
+          <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+            <div class="stack-2">
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span class="badge badge-club">live</span>
+                <span class="badge badge-official">Official</span>
+                <span class="badge badge-neutral">official</span>
+                <span class="badge badge-neutral">Home</span>
+              </div>
+              <strong style="font-size:15px">End-of-Semester Showcase &amp; Project Demo Day Schedule</strong>
+              <p class="helper">Author: Dr. Rao</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-secondary" onclick="showToast('Hide post confirmation')">Hide</button>
+              <button class="btn btn-danger" onclick="showToast('Remove post confirmation')">Remove</button>
+              <button class="btn btn-secondary" onclick="showToast('Retract official post confirmation')">Retract</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin: Research -->
+        <div class="admin-subpanel stack-4" id="admin-tab-research">
+          <div class="card stack-4">
+            <h2 style="margin:0;font-size:16px;font-weight:600">Add a research paper</h2>
+            <div class="form-grid-2">
+              <div><label class="field-label">Title</label><input class="input" placeholder="Attention Is All You Need" /></div>
+              <div><label class="field-label">Authors</label><input class="input" placeholder="Vaswani et al." /></div>
+            </div>
+            <div class="form-grid-3">
+              <div><label class="field-label">Year</label><input class="input" type="number" value="2025" /></div>
+              <div><label class="field-label">Category</label><select class="select"><option>NLP</option><option>Computer Vision</option><option>Generative AI</option></select></div>
+              <div><label class="field-label">Original link</label><input class="input" placeholder="https://arxiv.org/abs/..." /></div>
+            </div>
+            <div><label class="field-label">Summary</label><textarea class="textarea" rows="3" placeholder="Key takeaway in 2–3 sentences..."></textarea></div>
+            <div><button class="btn btn-primary" onclick="showToast('Research paper added (mockup)')">+ Add paper</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. LOGIN (/login) -->
+      <section class="screen auth-wrap" id="screen-login">
+        <div class="card stack-4" style="padding:24px">
+          <header>
+            <span class="badge badge-official" style="margin-bottom:8px">ORANGE</span>
+            <h1 class="page-title">Sign in to campus</h1>
+            <p class="page-sub">Enter your verified college email address and password.</p>
+          </header>
+          <div class="stack-4">
+            <div>
+              <label class="field-label" for="loginEmail">College email</label>
+              <input id="loginEmail" class="input" type="email" placeholder="you@zenithschool.ai" />
+              <p class="helper">Only @zenithschool.ai addresses can sign in.</p>
+            </div>
+            <div>
+              <label class="field-label" for="loginPass">Password</label>
+              <input id="loginPass" class="input" type="password" placeholder="Enter your password" />
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="navigate('home'); showToast('Signed in')">Sign in</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ONBOARDING (/onboarding) -->
+      <section class="screen auth-wrap" id="screen-onboarding" style="max-width:540px">
+        <div class="card stack-4" style="padding:24px">
+          <header>
+            <span class="badge badge-club" style="margin-bottom:8px">Welcome to ORANGE</span>
+            <h1 class="page-title">Set up your profile</h1>
+            <p class="page-sub">Real names keep official notices and student spaces trustworthy.</p>
+          </header>
+          <div class="stack-4">
+            <div>
+              <label class="field-label">Full name <span style="color:var(--color-accent-text)">*</span></label>
+              <input class="input" placeholder="Your real full name" />
+            </div>
+            <div>
+              <label class="field-label">Short bio <span class="helper">(optional)</span></label>
+              <textarea class="textarea" rows="3" placeholder="Year, department, or what you like building..."></textarea>
+            </div>
+            <div>
+              <span class="field-label">Interests <span class="helper">(optional)</span></span>
+              <div class="chips" id="onboardingInterests">
+                <button type="button" class="chip active" onclick="this.classList.toggle('active')">Coder</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Artist</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Musician</button>
+                <button type="button" class="chip active" onclick="this.classList.toggle('active')">Photographer</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Writer</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Researcher</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Gamer</button>
+                <button type="button" class="chip" onclick="this.classList.toggle('active')">Other</button>
+              </div>
+            </div>
+            <div style="border-radius:12px;border:1px solid var(--color-line);background:rgba(252,228,216,0.3);padding:14px">
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px">
+                <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:var(--color-deep-orange)" />
+                <span>I have read and agree to the <button type="button" style="border:0;background:none;padding:0;color:var(--color-accent-text);text-decoration:underline;font-weight:600" onclick="navigate('rules')">ORANGE Community Rules</button>.</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="navigate('home'); showToast('Profile saved')">Continue to ORANGE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. RULES (/rules) -->
+      <section class="screen rules-wrap stack-4" id="screen-rules">
+        <div class="notice-banner">
+          <strong>Draft notice:</strong> These community rules are a draft and must be reviewed and approved by the project owner.
+        </div>
+        <div class="card stack-4" style="padding:24px">
+          <header>
+            <span class="badge badge-club" style="margin-bottom:8px">Community Guidelines</span>
+            <h1 class="page-title">ORANGE Community Rules</h1>
+            <p class="page-sub">Simple standards to keep campus announcements trustworthy and student spaces welcoming.</p>
+          </header>
+          <ol class="stack-3" style="padding:0;margin:0">
+            <li class="rule-item"><strong style="font-size:14px">1. Treat everyone with respect</strong><p class="helper" style="font-size:13px">Be kind and constructive in projects, creative showcases, and campus discussions.</p></li>
+            <li class="rule-item"><strong style="font-size:14px">2. No harassment, hate speech, or bullying</strong><p class="helper" style="font-size:13px">Personal attacks, discrimination, or targeted harassment are never allowed on ORANGE.</p></li>
+            <li class="rule-item"><strong style="font-size:14px">3. Protect privacy</strong><p class="helper" style="font-size:13px">Do not share private phone numbers, addresses, screenshots of private chats, or personal details without consent.</p></li>
+            <li class="rule-item"><strong style="font-size:14px">4. Official content is for authorised publishers only</strong><p class="helper" style="font-size:13px">Only faculty and admins can publish Official notices.</p></li>
+            <li class="rule-item"><strong style="font-size:14px">5. How reporting works</strong><p class="helper" style="font-size:13px">Any member can report a post once if it breaks these rules. Moderators review every report.</p></li>
+          </ol>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-primary" onclick="navigate('onboarding')">Back to onboarding</button>
+            <button class="btn btn-secondary" onclick="navigate('home')">Go to home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav (AppShell) -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <button class="mobile-nav-item active" data-nav="home" onclick="navigate('home')"><span>⌂</span><span>Home</span></button>
+        <button class="mobile-nav-item" data-nav="clubs" onclick="navigate('clubs')"><span>👥</span><span>Clubs</span></button>
+        <button class="mobile-create-pill" aria-label="Create post" onclick="navigate('create')">＋</button>
+        <button class="mobile-nav-item" data-nav="research" onclick="navigate('research')"><span>📖</span><span>Research</span></button>
+        <button class="mobile-nav-item" data-nav="profile" onclick="navigate('profile')"><span>👤</span><span>Profile</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-card stack-4">
+      <div>
+        <h2 style="margin:0;font-size:18px;font-weight:700">Report post</h2>
+        <p class="helper" id="reportModalTarget">Let moderators know why this post should be reviewed.</p>
+      </div>
+      <div>
+        <label class="field-label" for="reportReasonSelect">Reason</label>
+        <select id="reportReasonSelect" class="select">
+          <option>Inappropriate</option>
+          <option>Harassment</option>
+          <option>Spam</option>
+          <option>Misinformation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="reportNoteInput">Additional note <span class="helper">(optional)</span></label>
+        <textarea id="reportNoteInput" class="textarea" rows="3" placeholder="Any helpful context for moderators..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModals(); showToast('Thanks, we will review it.')">Submit report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal-card stack-4">
+      <div>
+        <h2 style="margin:0;font-size:18px;font-weight:700">Delete post?</h2>
+        <p class="helper">This permanently removes your post and cannot be undone.</p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmMockDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let isAdminView = true;
+    let pendingDeleteId = null;
+    let toastTimer = null;
+
+    function navigate(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+
+      const isStandalone = screenId === 'login' || screenId === 'onboarding' || screenId === 'rules';
+      document.getElementById('mainTopbar').style.display = isStandalone ? 'none' : 'block';
+      document.getElementById('mobileNav').style.display = isStandalone ? 'none' : '';
+
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        const navKey = el.dataset.nav;
+        const matched = navKey === screenId || (navKey === 'clubs' && screenId === 'club-detail');
+        el.classList.toggle('active', matched);
+      });
+      document.querySelectorAll('.mockup-btn[data-go]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.go === screenId);
+      });
+      if (screenId === 'notifications') {
+        document.getElementById('notifBadgeCount').style.display = 'none';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.mockup-btn[data-go]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.go));
+    });
+
+    function toggleRoleView() {
+      isAdminView = !isAdminView;
+      document.querySelectorAll('.admin-only, .faculty-admin-only').forEach(el => {
+        el.style.display = isAdminView ? '' : 'none';
+      });
+      document.getElementById('roleToggleBtn').textContent = isAdminView
+        ? 'Admin (can see Admin & Official)'
+        : 'Student (standard view)';
+      document.getElementById('menuRoleLabel').textContent = isAdminView ? 'admin' : 'student';
+      document.getElementById('profileRoleBadge').textContent = isAdminView ? 'admin' : 'student';
+      showToast('Switched mockup view to ' + (isAdminView ? 'Admin' : 'Student'));
+    }
+
+    function toggleAccountMenu() {
+      document.getElementById('accountMenu').classList.toggle('open');
+    }
+    function closeAccountMenu() {
+      document.getElementById('accountMenu').classList.remove('open');
+    }
+
+    function togglePostMenu(btn) {
+      const menu = btn.nextElementSibling;
+      const wasOpen = menu.classList.contains('open');
+      document.querySelectorAll('.post-menu.open').forEach(m => m.classList.remove('open'));
+      if (!wasOpen) menu.classList.add('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.post-badges')) {
+        document.querySelectorAll('.post-menu.open').forEach(m => m.classList.remove('open'));
+      }
+      if (!e.target.closest('.topbar-right')) closeAccountMenu();
+    });
+
+    // Home feed category filtering
+    document.querySelectorAll('#homeCategoryChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#homeCategoryChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        document.querySelectorAll('#homeFeedList .post-item').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Research category filtering
+    document.querySelectorAll('#researchChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#researchChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.rcat;
+        document.querySelectorAll('#researchList .research-item').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.rcat === cat) ? 'block' : 'none';
+        });
+      });
+    });
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t.dataset.atab === tab));
+      document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
+      document.getElementById('admin-tab-' + tab).classList.add('active');
+    }
+
+    function setCreateDest(dest) {
+      document.querySelectorAll('#destButtons .dest-btn').forEach(b => b.classList.toggle('active', b.dataset.dest === dest));
+      document.getElementById('createClubRow').style.display = (dest === 'club' || dest === 'both') ? 'block' : 'none';
+    }
+
+    function handleMockCreatePost(e) {
+      e.preventDefault();
+      const title = document.getElementById('mockTitle').value.trim();
+      const body = document.getElementById('mockBody').value.trim();
+      const cat = document.getElementById('mockCat').value;
+      if (!title) return;
+      const card = document.createElement('article');
+      card.className = 'card stack-3 post-item' + (cat === 'official' ? ' card-official' : cat === 'fun' ? ' card-fun' : '');
+      card.dataset.cat = cat;
+      card.innerHTML = `<header class="post-head"><div class="post-author-row"><span class="avatar avatar-md">AV</span><div><div class="post-author-name"><span>Aaryan Vijay</span></div><p class="post-time">just now</p></div></div><span class="badge badge-neutral">${cat}</span></header><div class="stack-2"><h2 class="post-title"></h2><p class="post-body"></p></div>`;
+      card.querySelector('.post-title').textContent = title;
+      card.querySelector('.post-body').textContent = body;
+      document.getElementById('homeFeedList').prepend(card);
+      e.target.reset();
+      document.getElementById('titleCounter').textContent = '0/90';
+      document.getElementById('bodyCounter').textContent = '0/700';
+      navigate('home');
+      showToast('Post published (mockup)');
+    }
+
+    function toggleReadMore(btn) {
+      const expanded = btn.textContent === 'Show less';
+      btn.textContent = expanded ? 'Read more' : 'Show less';
+      document.getElementById('longBodySample').textContent = expanded
+        ? 'We tested step-by-step verification prompts on 3B parameter open-weights models running locally on campus laptops. Even without external tools, structured self-checking cut arithmetic slips significantly when problems stayed under 5 steps, though multi-hop retrieval still benefited from explicit citations...'
+        : 'We tested step-by-step verification prompts on 3B parameter open-weights models running locally on campus laptops. Even without external tools, structured self-checking cut arithmetic slips significantly when problems stayed under 5 steps, though multi-hop retrieval still benefited from explicit citations. Happy to share our evaluation notebook and prompt templates with anyone working on local inference.';
+    }
+
+    function openReportModal(title) {
+      document.getElementById('reportModalTarget').textContent = 'Reporting: "' + title + '"';
+      document.getElementById('reportModal').classList.add('open');
+    }
+    function openDeleteModal(postId) {
+      pendingDeleteId = postId;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+    function confirmMockDelete() {
+      if (pendingDeleteId) {
+        const el = document.getElementById(pendingDeleteId);
+        if (el) el.remove();
+        pendingDeleteId = null;
+      }
+      closeModals();
+      showToast('Post deleted.');
+    }
+    function closeModals() {
+      document.getElementById('reportModal').classList.remove('open');
+      document.getElementById('deleteModal').classList.remove('open');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
